@@ -1,0 +1,455 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موبایل تک - فروشگاه موبایل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazir:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Vazir', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">موبایل تک</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6 space-x-reverse">
+                    <nav class="flex space-x-6 space-x-reverse">
+                        <a href="#home" class="text-gray-700 hover:text-blue-600 transition-colors">خانه</a>
+                        <a href="#products" class="text-gray-700 hover:text-blue-600 transition-colors">محصولات</a>
+                        <a href="#about" class="text-gray-700 hover:text-blue-600 transition-colors">درباره ما</a>
+                        <a href="#contact" class="text-gray-700 hover:text-blue-600 transition-colors">تماس</a>
+                    </nav>
+                </div>
+
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="relative">
+                        <input type="text" id="search-input" placeholder="جستجو..." class="bg-gray-100 px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-48">
+                        <button onclick="searchProducts()" class="absolute left-2 top-2 text-gray-500">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-5xl font-bold mb-6">جدیدترین موبایل‌ها</h2>
+            <p class="text-xl mb-8 opacity-90">با بهترین قیمت و گارانتی معتبر</p>
+            <button onclick="scrollToProducts()" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                مشاهده محصولات
+            </button>
+        </div>
+    </section>
+
+    <!-- Brand Filter -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="filterProducts('all')" class="filter-btn bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-colors">همه</button>
+                <button onclick="filterProducts('samsung')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">سامسونگ</button>
+                <button onclick="filterProducts('apple')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">اپل</button>
+                <button onclick="filterProducts('xiaomi')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">شیائومی</button>
+                <button onclick="filterProducts('huawei')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">هوآوی</button>
+                <button onclick="filterProducts('oppo')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 transition-colors">اوپو</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">محصولات ما</h3>
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">چرا موبایل تک؟</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">گارانتی معتبر</h4>
+                    <p class="text-gray-600">تمام محصولات با گارانتی معتبر و خدمات پس از فروش</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/>
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">قیمت مناسب</h4>
+                    <p class="text-gray-600">بهترین قیمت‌ها در بازار با امکان پرداخت اقساطی</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">ارسال سریع</h4>
+                    <p class="text-gray-600">ارسال رایگان در سراسر کشور با بسته‌بندی مطمئن</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">تماس با ما</h4>
+                    <div class="space-y-2">
+                        <p>📞 تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+                        <p>📱 موبایل: ۰۹۱۲-۱۲۳۴۵۶۷</p>
+                        <p>✉️ ایمیل: info@mobiletek.ir</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">آدرس</h4>
+                    <p>تهران، خیابان ولیعصر، پلاک ۱۲۳</p>
+                    <p>کدپستی: ۱۲۳۴۵۶۷۸۹۰</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">شبکه‌های اجتماعی</h4>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="text-blue-400 hover:text-blue-300">اینستاگرام</a>
+                        <a href="#" class="text-blue-400 hover:text-blue-300">تلگرام</a>
+                        <a href="#" class="text-blue-400 hover:text-blue-300">واتساپ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; ۱۴۰۳ موبایل تک. تمام حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Cart Button -->
+    <button onclick="toggleCart()" class="fixed bottom-6 right-6 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition-colors z-50">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+        </svg>
+        <span id="cart-count" class="absolute -top-2 -left-2 bg-red-500 text-white text-xs rounded-full h-6 w-6 flex items-center justify-center">0</span>
+    </button>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">سبد خرید</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div id="cart-items" class="mb-4">
+                <p class="text-gray-500 text-center py-8">سبد خرید خالی است</p>
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-bold">مجموع:</span>
+                    <span class="font-bold text-lg"><span id="cart-total">0</span> تومان</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                    تسویه حساب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Products data
+        const products = [
+            {
+                id: 1,
+                name: "iPhone 15 Pro Max",
+                price: "۵۲,۰۰۰,۰۰۰ تومان",
+                brand: "apple",
+                image: "📱",
+                specs: "۲۵۶GB - آبی تیتانیوم"
+            },
+            {
+                id: 2,
+                name: "Samsung Galaxy S24 Ultra",
+                price: "۴۸,۰۰۰,۰۰۰ تومان",
+                brand: "samsung",
+                image: "📱",
+                specs: "۲۵۶GB - مشکی"
+            },
+            {
+                id: 3,
+                name: "Xiaomi 14 Pro",
+                price: "۲۸,۰۰۰,۰۰۰ تومان",
+                brand: "xiaomi",
+                image: "📱",
+                specs: "۲۵۶GB - سفید"
+            },
+            {
+                id: 4,
+                name: "Huawei P60 Pro",
+                price: "۳۲,۰۰۰,۰۰۰ تومان",
+                brand: "huawei",
+                image: "📱",
+                specs: "۲۵۶GB - طلایی"
+            },
+            {
+                id: 5,
+                name: "iPhone 14 Pro",
+                price: "۴۲,۰۰۰,۰۰۰ تومان",
+                brand: "apple",
+                image: "📱",
+                specs: "۱۲۸GB - بنفش"
+            },
+            {
+                id: 6,
+                name: "Samsung Galaxy A54",
+                price: "۱۸,۰۰۰,۰۰۰ تومان",
+                brand: "samsung",
+                image: "📱",
+                specs: "۱۲۸GB - آبی"
+            },
+            {
+                id: 7,
+                name: "Xiaomi Redmi Note 13 Pro",
+                price: "۱۲,۰۰۰,۰۰۰ تومان",
+                brand: "xiaomi",
+                image: "📱",
+                specs: "۱۲۸GB - سبز"
+            },
+            {
+                id: 8,
+                name: "OPPO Find X6 Pro",
+                price: "۳۵,۰۰۰,۰۰۰ تومان",
+                brand: "oppo",
+                image: "📱",
+                specs: "۲۵۶GB - مشکی"
+            }
+        ];
+
+        // Shopping cart functionality
+        let cart = [];
+        let cartCount = 0;
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            cartCount++;
+            updateCartDisplay();
+            showCartNotification();
+        }
+
+        function updateCartDisplay() {
+            document.getElementById('cart-count').textContent = cartCount;
+        }
+
+        function showCartNotification() {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.innerHTML = '✅ محصول به سبد خرید اضافه شد!';
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #10b981;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                z-index: 1000;
+                font-family: 'Vazir', sans-serif;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Cart modal functionality
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+            updateCartModal();
+        }
+
+        function updateCartModal() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center py-8">سبد خرید خالی است</p>';
+                cartTotal.textContent = '0';
+                return;
+            }
+
+            let total = 0;
+            cartItems.innerHTML = cart.map((item, index) => {
+                total += parseInt(item.price.replace(/[^\d]/g, ''));
+                return `
+                    <div class="flex justify-between items-center py-3 border-b">
+                        <div>
+                            <h4 class="font-medium">${item.name}</h4>
+                            <p class="text-sm text-gray-600">${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700">
+                            حذف
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            
+            cartTotal.textContent = total.toLocaleString();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            cartCount--;
+            updateCartDisplay();
+            updateCartModal();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('سبد خرید خالی است!');
+                return;
+            }
+            alert('این یک نسخه نمایشی است. در نسخه واقعی، شما به صفحه پرداخت منتقل خواهید شد.');
+        }
+
+        // Filter functionality
+        function filterProducts(brand) {
+            const filteredProducts = brand === 'all' ? products : products.filter(p => p.brand === brand);
+            displayProducts(filteredProducts);
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-blue-600', 'text-white');
+        }
+
+        // Search functionality
+        function searchProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const filteredProducts = products.filter(p => 
+                p.name.toLowerCase().includes(searchTerm) || 
+                p.specs.toLowerCase().includes(searchTerm)
+            );
+            displayProducts(filteredProducts);
+        }
+
+        // Add enter key support for search
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+
+        // Display products
+        function displayProducts(productsToShow) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = productsToShow.map(product => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                    <div class="p-6 text-center">
+                        <div class="text-6xl mb-4">${product.image}</div>
+                        <h4 class="text-lg font-semibold mb-2">${product.name}</h4>
+                        <p class="text-gray-600 text-sm mb-3">${product.specs}</p>
+                        <p class="text-2xl font-bold text-blue-600 mb-4">${product.price}</p>
+                        <button onclick="addToCart('${product.name}', '${product.price}')" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                            افزودن به سبد خرید
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Smooth scroll to products
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cart-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Initialize products display
+        displayProducts(products);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97c2ac6fe7afd389',t:'MTc1NzM3ODgzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
